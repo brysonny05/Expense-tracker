@@ -33,13 +33,13 @@
                     </a>
                 </li>
                 <li>
-                    <a href="#">
+                    <a href="Transactions.html">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M4,6V4H20V6H4ZM4,20V14H3V12L4,7H20l1,5v2H20v6H18V14H14v6H4Zm2-2h6V14H6v4ZM5.05,12h13.9H5.05Zm0,0h13.9l-0.6-3H5.65l-0.6,3Z"/></svg>                       
                         <span>Transactions</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#">
+                    <a href="Budgets.html">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M14,13q-1.25,0-2.13-0.88T11,10t0.88-2.13T14,7t2.13,0.88T17,10t-0.88,2.13T14,13ZM7,16q-0.82,0-1.41-0.59T5,14V6Q5,5.18 5.59,4.59T7,4H21q0.83,0 1.41,0.59Q23,5.18 23,6v8q0,0.82-0.59,1.41T21,16H7Zm2-2H19q0-0.83 0.59-1.41T21,12V8q-0.82,0-1.41-0.59T19,6H9Q9,6.82 8.41,7.41Q7.83,8 7,8v4q0.83,0 1.41,0.59Q9,13.18 9,14Zm11,6H3q-0.82,0-1.41-0.59T1,18V7H3V18H20v2ZM7,14V6v8Z"/></svg>                        
                         <span>Budgets</span>
                     </a>
@@ -57,7 +57,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="#">
+                    <a href="Settings.html">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M9.25,22l-0.4-3.2q-0.32-0.13-0.61-0.3T7.68,18.13L4.7,19.38L1.95,14.63l2.58-1.95Q4.5,12.5 4.5,12.34q0-0.16 0-0.34t0-0.34t0.03-0.34L1.95,9.38L4.7,4.63L7.68,5.88Q7.95,5.68 8.25,5.5t0.6-0.3L9.25,2h5.5l0.4,3.2q0.33,0.13 0.61,0.3t0.56,0.38L19.3,4.63l2.75,4.75l-2.57,1.95q0.02,0.18 0.02,0.34t0,0.34t0,0.34t-0.05,0.34l2.57,1.95l-2.75,4.75l-2.95-1.25q-0.27,0.2-0.57,0.38t-0.6,0.3L14.75,22H9.25ZM11,20h1.98l0.35-2.65q0.78-0.2 1.44-0.59t1.21-0.94l2.47,1.03l0.98-1.7l-2.15-1.63q0.13-0.35 0.17-0.74T17.5,12t-0.05-0.79q-0.05-0.39-0.17-0.74l2.15-1.63l-0.98-1.7L15.98,8.2q-0.55-0.57-1.21-0.96T13.33,6.65L13,4H11.03L10.68,6.65Q9.9,6.85 9.24,7.24T8.03,8.17L5.55,7.15L4.58,8.85l2.15,1.6Q6.6,10.83 6.55,11.2T6.5,12q0,0.4 0.05,0.77t0.17,0.75L4.58,15.15l0.98,1.7L8.03,15.8q0.55,0.58 1.21,0.96t1.44,0.59L11,20Zm1.05-4.5q1.45,0 2.47-1.03T15.55,12T14.53,9.52T12.05,8.5q-1.47,0-2.49,1.02T8.55,12t1.01,2.47t2.49,1.03ZM12,12Z"/></svg>
                         <span>Settings</span>
                     </a>
@@ -102,6 +102,23 @@
         <div class="transactions-header">
             <h1>Transactions</h1>
 
+            <input
+                type="text"
+                id="transaction-search"
+                placeholder="Search transactions..."
+            >
+
+            <select id="transaction-type-filter">
+                <option value="all">All Types</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+                <option value="saving">Savings</option>
+            </select>
+
+            <select id="transaction-category-filter">
+                <option value="all">All Categories</option>
+            </select>
+
             <button id="add-transaction" class="view-all-link">
                 + Add Transaction
             </button>
@@ -127,17 +144,13 @@
 
                 <label for="transaction-category">Category</label>
                 <select id="transaction-category" required>
-                    <option value="Groceries">Groceries</option>
-                    <option value="Transportation">Transportation</option>
-                    <option value="Subscription">Subscription</option>
-                    <option value="Other">Other</option>
                 </select>
 
                 <label for="transaction-type">Type</label>
                 <select id="transaction-type" required>
                     <option value="income">Income</option>
                     <option value="expense">Expense</option>
-                    <option value="saving">Saving</option>
+                    <option value="saving">Savings</option>
                 </select>
 
                 <label for="transaction-date">Date</label>
@@ -148,7 +161,7 @@
             </form>
         </div>
 
-        <table>
+        <table class="transactions-table">
             <thead>
                 <tr>
                     <th>Name</th>
@@ -156,12 +169,12 @@
                     <th>Date</th>
                     <th>Type</th>
                     <th>Amount</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
 
-            <tbody id="transactions-body">
+            <tbody id="transactions-body"></tbody>
 
-            </tbody>
         </table>
 
         <div id="pagination">
@@ -172,3 +185,4 @@
     </section>
 
 </body>
+</html>
